@@ -85,8 +85,6 @@ Stack: Python · FastAPI · PostgreSQL · PostGIS · Sentinel-1 · Sentinel-2 ·
 | Tests | 371 |
 | Coverage | Two satellites (optical and radar), a reading about every 5 days, 25 crop rule files, 16 crops with harvest estimates |
 
-Not proven yet: only three real monitoring photos had reached the photo model by late October, so its accuracy on real farm photos is unmeasured, and satellite coverage is limited to farms with a mapped boundary.
-
 ---
 
 ## Agrolinking Knowledge Base
