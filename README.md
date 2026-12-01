@@ -18,7 +18,7 @@ I run a live price intelligence system for Nigerian agriculture and ship whole p
 |---|---|---|---|
 | AgPIS: Agrolinking Price Intelligence System | Agricultural forecasting | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | [App](https://pis.agrolinking.com) · [API docs](https://pis-api.agrolinking.com/docs) |
 | AgLens | Satellite farm intelligence | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | Internal service |
-| Agrolinking Knowledge Base | Crop rules service | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | Internal service |
+| Agrolinking Knowledge Base | Crop rules and validation | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | [API docs](https://validation.agrolinking.com/docs) |
 | ERNIE: Retention Intelligence Engine | Churn-risk product | ![Product](https://img.shields.io/badge/-Product-00B896?style=flat-square) | [GitHub](https://github.com/04-John/ERNIE) |
 | Tickmark | DAO treasury accounting | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | [Site](https://04-john.github.io/Tickmark/) · [GitHub](https://github.com/04-John/Tickmark) |
 | Doorman | Agent commerce, payments | ![Live demo](https://img.shields.io/badge/-Live%20demo-00B896?style=flat-square) | [Demo](https://doorman-ppw2.onrender.com) · [GitHub](https://github.com/04-John/Doorman) |
@@ -83,7 +83,7 @@ Stack: Python · FastAPI · PostgreSQL · PostGIS · Sentinel-1 · Sentinel-2 ·
 | Harvest estimate | Quantity, timing, and naira value as a labelled range, with a reason code for anything missing |
 | Photo classification | EfficientNet-B0 naming the farming stage, run on a Postgres-backed job queue |
 | Tests | 371 |
-| Coverage | Two satellites (optical and radar), a reading about every 5 days, 24 crop rule files, 10 crops with harvest estimates |
+| Coverage | Two satellites (optical and radar), a reading about every 5 days, 25 crop rule files, 16 crops with harvest estimates |
 
 Not proven yet: only three real monitoring photos had reached the photo model by late October, so its accuracy on real farm photos is unmeasured, and satellite coverage is limited to farms with a mapped boundary.
 
@@ -91,12 +91,28 @@ Not proven yet: only three real monitoring photos had reached the photo model by
 
 ## Agrolinking Knowledge Base
 
-**Agrolinking Solutions · Live in production**
+**Lead Data Analyst and ML Engineer · Agrolinking Solutions · Live in production**
 
-The crop rules service that AgLens and AgTrail both read: which jobs a crop needs, in what order and timing, what yield is normal, and which soils it does badly on.
+Crop rules and a validation engine that AgTrail and AgLens both call. Every crop is a structured file holding its operations, their order and timing, normal yields, pests, diseases, and soil needs. The engine checks whether a logged farm operation is valid, says what is due next, and checks whether a reported harvest is plausible.
+
+```
+Stack: Python · FastAPI · JSON Schema · Pydantic · Docker · Cloudflare · GitHub Actions · pytest
+```
 
 | Metric | Result |
 |---|---|
+| Crop rule files | 25 |
+| Validation rules | 281, each naming its source |
+| Crops with harvest estimates | 16 |
+| Farm operations mapped | 54, into 11 job groups and 5 phases |
+| Worked scenarios | 97 |
+| Tests | 304 |
+
+In November 2026 I audited the 95 rules and entries that rested on working defaults or farming websites against IITA, FAO, ICRISAT, Nigerian research institutes, and peer-reviewed papers. A limit that no source supports can now only warn, never reject a farmer's record, and a test fails if any rule names no source.
+
+[![API Docs](https://img.shields.io/badge/Live%20API-validation.agrolinking.com-00B896?style=flat-square)](https://validation.agrolinking.com/docs)
+
+---|---|
 | Crop rule files | 24 |
 | Farm operations mapped | 54, into 11 job groups and 5 phases |
 | Crops with sourced harvest ranges | 10 |
