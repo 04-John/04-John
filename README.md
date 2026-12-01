@@ -83,7 +83,7 @@ Stack: Python · FastAPI · PostgreSQL · PostGIS · Sentinel-1 · Sentinel-2 ·
 | Harvest estimate | Quantity, timing, and naira value as a labelled range, with a reason code for anything missing |
 | Photo classification | EfficientNet-B0 naming the farming stage, run on a Postgres-backed job queue |
 | Tests | 371 |
-| Live system, late October 2026 | 571 farms registered, 51 under satellite watch, 486 radar scenes, 0 failed satellite runs |
+| Coverage | Two satellites (optical and radar), a reading about every 5 days, 24 crop rule files, 10 crops with harvest estimates |
 
 Not proven yet: only three real monitoring photos had reached the photo model by late October, so its accuracy on real farm photos is unmeasured, and satellite coverage is limited to farms with a mapped boundary.
 
