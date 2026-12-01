@@ -17,6 +17,8 @@ I run a live price intelligence system for Nigerian agriculture and ship whole p
 | Project | Domain | Status | Links |
 |---|---|---|---|
 | AgPIS: Agrolinking Price Intelligence System | Agricultural forecasting | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | [App](https://pis.agrolinking.com) · [API docs](https://pis-api.agrolinking.com/docs) |
+| AgLens | Satellite farm intelligence | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | Internal service |
+| Agrolinking Knowledge Base | Crop rules service | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | Internal service |
 | ERNIE: Retention Intelligence Engine | Churn-risk product | ![Product](https://img.shields.io/badge/-Product-00B896?style=flat-square) | [GitHub](https://github.com/04-John/ERNIE) |
 | Tickmark | DAO treasury accounting | ![Live](https://img.shields.io/badge/-Live-00B896?style=flat-square) | [Site](https://04-john.github.io/Tickmark/) · [GitHub](https://github.com/04-John/Tickmark) |
 | Doorman | Agent commerce, payments | ![Live demo](https://img.shields.io/badge/-Live%20demo-00B896?style=flat-square) | [Demo](https://doorman-ppw2.onrender.com) · [GitHub](https://github.com/04-John/Doorman) |
@@ -60,6 +62,45 @@ Accuracy is 100 minus the average percentage error against real prices that arri
 - Added verified sign-in on saved alerts, rate limits, restricted CORS, and least-privilege database access.
 - Added a quality gate with last-good-day fallback, uptime checks, and a monthly accuracy report.
 - Built the farm-price feed that AgLens uses to put a naira value on each farm's harvest.
+
+---
+
+## AgLens
+
+**Lead Data Analyst and ML Engineer · Agrolinking Solutions · Live in production**
+
+The farm intelligence engine behind AgTrail, Agrolinking's farm-management product. Formerly AgTrail AI. AgTrail sends it signed events for farms, crop cycles, logged operations, and monitoring photos, and calls it back for the results. It went from an empty repository to a live service on the company's own server in 11 weeks.
+
+```
+Stack: Python · FastAPI · PostgreSQL · PostGIS · Sentinel-1 · Sentinel-2 · PyTorch · EfficientNet · Mapbox · Docker · pytest
+```
+
+| Component | Detail |
+|---|---|
+| Crop health | Sentinel-2 readings per farm with cloud removed pixel by pixel |
+| Rainy season coverage | Sentinel-1 radar, which is not blocked by cloud or night |
+| Rule checks | Each logged farm operation judged against crop rules: step, order, timing, evidence |
+| Harvest estimate | Quantity, timing, and naira value as a labelled range, with a reason code for anything missing |
+| Photo classification | EfficientNet-B0 naming the farming stage, run on a Postgres-backed job queue |
+| Tests | 371 |
+| Live system, late October 2026 | 571 farms registered, 51 under satellite watch, 486 radar scenes, 0 failed satellite runs |
+
+Not proven yet: only three real monitoring photos had reached the photo model by late October, so its accuracy on real farm photos is unmeasured, and satellite coverage is limited to farms with a mapped boundary.
+
+---
+
+## Agrolinking Knowledge Base
+
+**Agrolinking Solutions · Live in production**
+
+The crop rules service that AgLens and AgTrail both read: which jobs a crop needs, in what order and timing, what yield is normal, and which soils it does badly on.
+
+| Metric | Result |
+|---|---|
+| Crop rule files | 24 |
+| Farm operations mapped | 54, into 11 job groups and 5 phases |
+| Crops with sourced harvest ranges | 10 |
+| Sources | Company agronomy ruleset, IITA, FAO national yields for Nigeria |
 
 ---
 
